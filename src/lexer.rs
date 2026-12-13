@@ -72,8 +72,7 @@ pub enum Token {
     #[regex(r"[0-9]+", |lex| lex.slice().parse::<u64>().ok())]
     Number(u64),
 
-    #[regex(r"[ \t\n\r\f]+", skip)]
-    #[regex(r"--[^\n\r]*", skip, allow_greedy = true)]
+    #[regex(r"[ \t\n\r\f]+|--[^\n\r]*", skip, allow_greedy = true)]
     Whitespace,
 }
 
